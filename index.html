@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaultix | Secure Access Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <main id="loginPage" class="login-page">
+        <section class="login-card">
+
+            <div class="brand">
+                <div class="brand-icon">V</div>
+                <span>Vaultix</span>
+            </div>
+
+            <div class="login-heading">
+                <p class="eyebrow">SECURE WORKSPACE</p>
+                <h1>Welcome back</h1>
+                <p>Sign in to access your secure workspace.</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="role">Login as</label>
+                    <select id="role" required>
+                        <option value="" disabled selected>Select your role</option>
+                        <option value="Admin">Administrator</option>
+                        <option value="Editor">Editor</option>
+                        <option value="Viewer">Viewer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" placeholder="Enter your email" autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+                </div>
+
+                <button type="submit" id="loginButton" class="primary-button">
+                    <span id="loginButtonText">Sign in</span>
+                    <span>→</span>
+                </button>
+
+                <p id="loginError" class="message error-message" role="alert"></p>
+            </form>
+
+            <div class="login-security">
+                <span>✦</span>
+                Protected by AWS Cognito authentication
+            </div>
+        </section>
+
+        <p class="page-footer">© 2026 Vaultix · Secure access management</p>
+    </main>
+
+
+    <!-- DASHBOARD -->
+    <div id="dashboardPage" class="app-layout hidden">
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">V</div>
+                <span>Vaultix</span>
+            </div>
+
+            <div class="workspace-label">WORKSPACE</div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-link active" id="dashboardNav">
+                    <span class="nav-icon">▦</span>
+                    Dashboard
+                </button>
+
+                <button class="nav-link" id="recordsNav">
+                    <span class="nav-icon">▤</span>
+                    Business Records
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-security">
+                    <span class="security-dot"></span>
+                    AWS secure connection
+                </div>
+                <p>Vaultix v1.0</p>
+            </div>
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <button id="menuButton" class="menu-button" aria-label="Toggle menu">☰</button>
+
+                <div class="breadcrumb">
+                    Workspace <span>/</span> <strong id="breadcrumbTitle">Dashboard</strong>
+                </div>
+
+                <div class="profile-area">
+                    <div class="profile-info">
+                        <strong id="profileName">User</strong>
+                        <span id="profileRole">Viewer</span>
+                    </div>
+
+                    <div class="avatar" id="profileAvatar">U</div>
+
+                    <button id="logoutButton" class="logout-button">Logout ↗</button>
+                </div>
+            </header>
+
+
+            <section class="content-area">
+
+                <div class="welcome-section">
+                    <div>
+                        <p class="eyebrow">OVERVIEW</p>
+                        <h1 id="welcomeTitle">Welcome to Vaultix</h1>
+                        <p>Manage and monitor your business records securely.</p>
+                    </div>
+
+                    <div class="date-label" id="currentDate"></div>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Records</span>
+                            <span class="stat-icon purple">▤</span>
+                        </div>
+                        <h2 id="totalRecords">0</h2>
+                        <p>Records in workspace</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Public Records</span>
+                            <span class="stat-icon green">◎</span>
+                        </div>
+                        <h2 id="publicRecords">0</h2>
+                        <p>Public access level</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Internal Records</span>
+                            <span class="stat-icon blue">◈</span>
+                        </div>
+                        <h2 id="internalRecords">0</h2>
+                        <p>Internal access level</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Confidential</span>
+                            <span class="stat-icon orange">◆</span>
+                        </div>
+                        <h2 id="confidentialRecords">0</h2>
+                        <p>Confidential access level</p>
+                    </article>
+                </div>
+
+
+                <!-- RECORDS -->
+                <section class="records-section">
+
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">DATA MANAGEMENT</p>
+                            <h2>Business Records</h2>
+                            <p>View and manage your organization's information.</p>
+                        </div>
+
+                        <button id="addRecordButton" class="primary-button add-button hidden">
+                            + Add Record
+                        </button>
+                    </div>
+
+                    <div class="records-toolbar">
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input type="search" id="searchInput" placeholder="Search records...">
+                        </div>
+
+                        <select id="accessFilter" class="filter-select">
+                            <option value="All">All access levels</option>
+                            <option value="Public">Public</option>
+                            <option value="Internal">Internal</option>
+                            <option value="Confidential">Confidential</option>
+                        </select>
+
+                        <button id="refreshButton" class="secondary-button">↻ Refresh</button>
+                    </div>
+
+                    <div id="recordsMessage" class="message"></div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>RECORD NAME</th>
+                                    <th>DEPARTMENT</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>ACCESS LEVEL</th>
+                                    <th>CREATED BY</th>
+                                    <th id="actionsHeader">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordsTableBody">
+                                <tr>
+                                    <td colspan="6" class="empty-state">Loading records...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer">
+                        <span id="recordCount">0 records</span>
+                        <span>Connected to AWS DynamoDB</span>
+                    </div>
+
+                </section>
+
+            </section>
+        </main>
+    </div>
+
+
+    <!-- ADD / EDIT RECORD MODAL -->
+    <div id="recordModal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">RECORD MANAGEMENT</p>
+                    <h2 id="modalTitle">Add new record</h2>
+                </div>
+                <button id="closeModalButton" class="close-button" aria-label="Close">×</button>
+            </div>
+
+            <form id="recordForm">
+                <input type="hidden" id="editingRecordId">
+
+                <div class="form-group">
+                    <label for="recordName">Record name</label>
+                    <input id="recordName" type="text" placeholder="Enter record name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input id="department" type="text" placeholder="Enter department" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" placeholder="Enter description" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="accessLevel">Access level</label>
+                    <select id="accessLevel" required>
+                        <option value="Public">Public</option>
+                        <option value="Internal">Internal</option>
+                        <option value="Confidential">Confidential</option>
+                    </select>
+                </div>
+
+                <p id="recordError" class="message error-message"></p>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelModalButton" class="secondary-button">Cancel</button>
+                    <button type="submit" id="saveRecordButton" class="primary-button">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- VIEW RECORD MODAL -->
+    <div id="viewModal" class="modal hidden">
+        <div class="modal-card">
+            <div class="modal-heading">
+                <div>
+                    <p class="eyebrow">RECORD DETAILS</p>
+                    <h2>Business record</h2>
+                </div>
+                <button id="closeViewButton" class="close-button" aria-label="Close">×</button>
+            </div>
+
+            <div id="viewRecordContent" class="view-record-content"></div>
+
+            <div class="modal-actions">
+                <button id="closeViewFooterButton" class="secondary-button">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/amazon-cognito-identity-js@6.3.15/dist/amazon-cognito-identity.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
